@@ -114,10 +114,8 @@ function baseUrlFor(opts, meta) {
 async function openAiCompatStream(opts, meta) {
   const { model, apiKey, messages, temperature, maxTokens, signal, onDelta } = opts;
   const url = `${baseUrlFor(opts, meta)}/chat/completions`;
-  const headers = {
-    'content-type': 'application/json',
-    authorization: `Bearer ${apiKey}`
-  };
+  const headers = { 'content-type': 'application/json' };
+  if (apiKey) headers.authorization = `Bearer ${apiKey}`;
   if (opts.provider === 'openrouter') {
     headers['HTTP-Referer'] = opts.referer || 'http://localhost:8787';
     headers['X-Title'] = 'AI Council';

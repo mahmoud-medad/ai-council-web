@@ -4,7 +4,8 @@ const dict = {
     'app.title': 'AI Council',
     'app.subtitle': 'غرفة نقاش الذكاء الاصطناعي',
     'login.hint': 'هذه النسخة محمية بكلمة مرور.',
-    'browser.note': 'نسخة تعمل داخل المتصفح بالكامل: مفتاح الـ API يُحفظ في هذا المتصفح فقط، وكذلك سجل النقاشات — لا يمرّ شيء على سيرفر.',
+    'browser.note':
+      'نسخة تعمل داخل المتصفح بالكامل: مزوّد مجاني بدون مفتاح شغال افتراضيًا. لو أضفت مفتاح API بيتحفظ في هذا المتصفح فقط، وكذلك سجل النقاشات — لا يمرّ شيء على سيرفر.',
     'login.password': 'كلمة المرور',
     'login.submit': 'دخول',
     'login.wrong': 'كلمة المرور غير صحيحة.',
@@ -22,6 +23,8 @@ const dict = {
     'empty.title': 'ابدأ نقاشًا بين عدة وكلاء',
     'empty.body':
       'اكتب الموضوع، اختر الوكلاء، واتركهم يناقشون في خمس مراحل: تفكير مستقل، نقاش مفتوح، مراجعة نقدية، رد، وقرار نهائي.',
+    'empty.nokey':
+      'مفيش مفتاح ومفيش حساب: اضغط زر ابدأ النقاش وهتلاقي أربع وكلاء بيتناقشوا على مزود مجاني. ولو عندك مفتاح لمزوّد تاني، ضيفه من الإعدادات.',
     'composer.placeholder': 'اكتب سؤالك أو تدخّلك في النقاش…',
     'composer.start': 'ابدأ النقاش',
     'composer.send': 'إرسال',
@@ -134,7 +137,8 @@ const dict = {
     'app.title': 'AI Council',
     'app.subtitle': 'Multi-agent discussion room',
     'login.hint': 'This deployment is password protected.',
-    'browser.note': 'Browser-only build: your API key and your history stay in this browser. Nothing is sent to a server of ours.',
+    'browser.note':
+      'Browser-only build: a free provider runs by default with no key. If you add an API key it stays in this browser, and so does your history. Nothing goes through a server of ours.',
     'login.password': 'Password',
     'login.submit': 'Sign in',
     'login.wrong': 'Wrong password.',
@@ -152,6 +156,8 @@ const dict = {
     'empty.title': 'Start a discussion between agents',
     'empty.body':
       'Write the topic, pick the agents, and let them work through five phases: independent thinking, open discussion, critical review, rebuttal, final decision.',
+    'empty.nokey':
+      'No key and no account: press Start discussion and four agents will debate on a free provider. If you have a key for another provider, add it in Settings.',
     'composer.placeholder': 'Type your question or jump into the discussion…',
     'composer.start': 'Start discussion',
     'composer.send': 'Send',

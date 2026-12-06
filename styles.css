@@ -541,3 +541,9 @@ html[dir="rtl"] .drawer { justify-self: start; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+.empty-state .small {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}

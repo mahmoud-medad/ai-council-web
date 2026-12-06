@@ -6,6 +6,14 @@
 // shows "—" rather than inventing a number.
 
 export const PROVIDERS = [
+  {
+    id: 'free',
+    label: 'مجاني - بدون مفتاح',
+    labelEn: 'Free - no key',
+    needsKey: false,
+    baseUrl: 'https://text.pollinations.ai/openai',
+    isFree: true
+  },
   { id: 'openai', label: 'OpenAI', needsKey: true, baseUrl: 'https://api.openai.com/v1' },
   { id: 'gemini', label: 'Google Gemini', needsKey: true, baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai' },
   { id: 'anthropic', label: 'Anthropic Claude', needsKey: true, baseUrl: 'https://api.anthropic.com/v1' },
@@ -18,6 +26,7 @@ export const PROVIDERS = [
 
 // Default catalog. `free: true` marks models the provider advertises as free / free tier.
 export const DEFAULT_CATALOG = {
+  free: [{ id: 'openai', label: 'Free model (no key)', in: 0, out: 0, free: true }],
   openai: [
     { id: 'gpt-4o-mini', label: 'GPT-4o mini', in: 0.15, out: 0.6 },
     { id: 'gpt-4o', label: 'GPT-4o', in: 2.5, out: 10 },

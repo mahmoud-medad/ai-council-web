@@ -228,8 +228,14 @@ function renderProjectList() {
   });
 }
 
+function providerLabelOf(p) {
+  if (!p) return '';
+  return state.lang === 'en' ? p.labelEn || p.label : p.label;
+}
+
 function providerLabel(id) {
-  return state.boot?.providers.find((p) => p.id === id)?.label || id;
+  const p = state.boot?.providers.find((x) => x.id === id);
+  return p ? providerLabelOf(p) : id;
 }
 
 function renderAgentLibrary() {
@@ -959,7 +965,7 @@ function openAgentModal(agentId) {
     <div class="row">
       <label class="field grow"><span>${esc(t('agent.provider'))}</span>
         <select id="ag-provider" class="select">
-          ${providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider === p.id ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}
+          ${providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider === p.id ? 'selected' : ''}>${esc(providerLabelOf(p))}</option>`).join('')}
         </select>
       </label>
       <label class="field grow"><span>${esc(t('agent.model'))}</span>
@@ -1121,7 +1127,7 @@ function openProjectModal(projectId) {
 }
 
 function openSettingsModal() {
-  const providers = (state.boot.providers || []).filter((p) => !p.isStub);
+  const providers = (state.boot.providers || []).filter((p) => !p.isStub && !p.isFree);
   const body = `
     <div class="field"><span>${esc(t('settings.keys'))}</span>
       <div class="hint">${esc(t('settings.keysNote'))}</div>

@@ -348,6 +348,8 @@ const DEFAULT_AGENTS = [
 function seed() {
   if (state.agents.length) return;
   const t = now();
+  const seedProvider = (typeof window !== 'undefined' && window.__seedProvider) || 'free';
+  const seedModel = seedProvider === 'stub' ? 'stub-fast' : 'openai';
   const projectId = uid('prj');
   put('projects', { id: projectId, name: 'عام', description: 'المشروع الافتراضي', context: '', created_at: t, updated_at: t });
   setSetting('default_project', projectId);
@@ -360,9 +362,9 @@ function seed() {
       avatar: a.avatar,
       color: a.color,
       instructions: a.instructions,
-      provider: 'stub',
+      provider: seedProvider,
       base_url: '',
-      model: 'stub-fast',
+      model: seedModel,
       temperature: a.temperature ?? 0.7,
       max_tokens: 700,
       is_moderator: a.is_moderator ? 1 : 0,

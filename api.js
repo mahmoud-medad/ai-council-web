@@ -217,7 +217,7 @@ route('GET', /^\/api\/bootstrap$/, async () => {
       projects,
       agents,
       rooms,
-      providers: PROVIDERS.map((p) => ({ ...p, key: p.isStub ? { source: 'none' } : keyStatus(p.id) })),
+      providers: PROVIDERS.map((p) => ({ ...p, key: p.isStub || !p.needsKey ? { source: 'none' } : keyStatus(p.id) })),
       catalog,
       settings: { language: getSetting('language', 'ar'), theme: getSetting('theme', 'dark') },
       needsAuth: false,
