@@ -62,6 +62,10 @@ const ROLE_LABEL = { human: 'محمود', 'his-other-instinct': 'الرقم ال
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
+// the model writes **bold** in plain text; keep the emphasis, drop the asterisks
+function rich(s) {
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+}
 function clock(iso) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -111,13 +115,13 @@ function render(d) {
       '<span class="tag' + (role === 'ai' ? ' ai' : '') + '">' + esc(ROLE_LABEL[role] || role) + '</span>' +
       (p.note ? '<span class="tag">' + esc(p.note) + '</span>' : '') +
       '<span class="time">' + esc(clock(t.ts)) + '</span></div>' +
-      '<div class="txt">' + esc(t.text) + '</div>';
+      '<div class="txt">' + rich(t.text) + '</div>';
     thread.appendChild(card);
   }
   if (d.summary && d.summary.text) {
     const s = document.createElement('article');
     s.className = 'card summary';
-    s.innerHTML = '<h2>الخلاصة</h2><div class="txt">' + esc(d.summary.text) + '</div>';
+    s.innerHTML = '<h2>الخلاصة</h2><div class="txt">' + rich(d.summary.text) + '</div>';
     thread.appendChild(s);
   }
   document.getElementById('sig').firstChild.nodeValue = d.signature || 'الأستاذ محمود هشام المحامي';
