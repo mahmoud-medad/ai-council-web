@@ -38,7 +38,7 @@ export function providerMeta(id) {
   return PROVIDERS.find((p) => p.id === id) || null;
 }
 
-const RETRY_STATUS = new Set([408, 409, 425, 429, 500, 502, 503, 504, 529]);
+const RETRY_STATUS = new Set([402, 408, 409, 425, 429, 500, 502, 503, 504, 529]);
 
 function sleep(ms, signal) {
   return new Promise((resolve, reject) => {
@@ -333,6 +333,10 @@ async function fetchWithRetry(url, { method, headers, body, signal, provider, mo
     if (res.ok || !RETRY_STATUS.has(res.status)) return res;
     const retryAfter = Number(res.headers.get('retry-after')) || 0;
     const err = await readError(res);
+    const bodyWait = (() => {
+      const m = /retry after (\d+)s/i.exec(`${err.message} ${err.raw}`);
+      return m ? Number(m[1]) * 1000 : 0;
+    })();
     lastErr = new ProviderError(err.message, {
       provider,
       model,
@@ -342,7 +346,7 @@ async function fetchWithRetry(url, { method, headers, body, signal, provider, mo
       detail: err.raw
     });
     if (i < attempts - 1) {
-      await sleep(Math.min(15000, retryAfter * 1000 || 500 * 2 ** i), signal);
+      await sleep(Math.min(65000, retryAfter * 1000 || bodyWait || 500 * 2 ** i), signal);
       continue;
     }
     throw lastErr;

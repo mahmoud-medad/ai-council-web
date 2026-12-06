@@ -20,6 +20,8 @@ const dict = {
     'room.none': 'اختر نقاشًا أو ابدأ واحدًا',
     'room.stubWarning':
       'هذه الغرفة تستخدم مزود الاختبار المحلي: الردود ليست من موديلات حقيقية. أضف مفتاح API واختر مزودًا حقيقيًا من إعدادات الوكيل.',
+    'room.freeWarning':
+      'المزوّد المجاني بيسمح برد واحد كل ٤٥ ثانية تقريبًا، فالنقاش ممكن ياخد كام دقيقة. عايز أسرع أو موديل أقوى؟ ضيف مفتاحك من الإعدادات.',
     'empty.title': 'ابدأ نقاشًا بين عدة وكلاء',
     'empty.body':
       'اكتب الموضوع، اختر الوكلاء، واتركهم يناقشون في خمس مراحل: تفكير مستقل، نقاش مفتوح، مراجعة نقدية، رد، وقرار نهائي.',
@@ -153,6 +155,8 @@ const dict = {
     'room.none': 'Pick a discussion or start one',
     'room.stubWarning':
       'This room uses the local test provider: replies are not from real models. Add an API key and pick a real provider in the agent settings.',
+    'room.freeWarning':
+      'The free provider allows about one reply every 45 seconds, so a full discussion takes a few minutes. Want it faster or a stronger model? Add your key in Settings.',
     'empty.title': 'Start a discussion between agents',
     'empty.body':
       'Write the topic, pick the agents, and let them work through five phases: independent thinking, open discussion, critical review, rebuttal, final decision.',

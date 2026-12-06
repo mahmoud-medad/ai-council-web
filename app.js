@@ -289,7 +289,17 @@ function renderRoom() {
   $('#room-title').textContent = room.title;
   const participants = state.agents;
   const stub = participants.some((a) => a.provider === 'stub');
-  $('#stub-banner').classList.toggle('hidden', !stub);
+  const free = participants.some((a) => a.provider === 'free');
+  const banner = $('#stub-banner');
+  if (stub) {
+    banner.textContent = t('room.stubWarning');
+    banner.classList.remove('hidden');
+  } else if (free) {
+    banner.textContent = t('room.freeWarning');
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+  }
   const docs = state.documents?.length || 0;
   $('#room-meta').innerHTML = `
     <span class="pill ${room.status === 'running' ? 'accent' : room.status === 'error' ? 'danger' : room.status === 'done' ? 'ok' : ''}">${esc(roomStatusLabel(room.status))}</span>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقاش إدارة قنوات مداد</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 64px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .brand .mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .back { font-size: 12.5px; color: var(--muted, #9aa0b5); text-decoration: none; border: 1px solid var(--border, rgba(255,255,255,.1)); padding: 6px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(21px, 4.4vw, 30px); margin: 6px 0 8px; line-height: 1.35; }
+  .sub { color: var(--muted, #9aa0b5); font-size: 14px; line-height: 1.8; margin: 0 0 14px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted, #9aa0b5); margin-bottom: 18px; }
+  .meta span { border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 999px; padding: 4px 10px; }
+  .qs { display: grid; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .qs li { font-size: 13px; line-height: 1.7; background: var(--surface, rgba(255,255,255,.045)); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 12px; padding: 10px 12px; }
+  .qs li b { color: var(--accent-2, #8b5cf6); }
+  .round-head { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; font-size: 12.5px; color: var(--muted, #9aa0b5); }
+  .round-head::after { content: ""; flex: 1; height: 1px; background: var(--border, rgba(255,255,255,.08)); }
+  .card { background: var(--surface, rgba(255,255,255,.045)); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+  .who { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .av { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--surface-2, rgba(255,255,255,.08)); }
+  .nm { font-weight: 700; font-size: 13.5px; }
+  .tag { font-size: 10.5px; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--border-strong, rgba(255,255,255,.18)); color: var(--muted, #9aa0b5); }
+  .tag.ai { color: #a5b4fc; border-color: rgba(99,102,241,.45); }
+  .txt { font-size: 14px; line-height: 1.95; white-space: pre-wrap; }
+  .summary { margin-top: 26px; border: 1px solid rgba(99,102,241,.45); background: linear-gradient(180deg, rgba(99,102,241,.13), rgba(139,92,246,.07)); }
+  .summary h2 { margin: 0 0 10px; font-size: 15px; }
+  .updated { font-size: 11.5px; color: var(--muted, #9aa0b5); margin: 0 0 4px; }
+  .time { margin-inline-start: auto; font-size: 11px; color: var(--muted, #9aa0b5); }
+  .card.from-us { border-color: rgba(99,102,241,.35); }
+  .sig { margin: 34px 0 0; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+  .sig span { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted, #9aa0b5); margin-top: 6px; }
+  .err { border: 1px solid var(--danger, #ef4444); color: #fca5a5; border-radius: 12px; padding: 12px; font-size: 13px; }
+  @media (max-width: 430px) {
+    .wrap { padding: 18px 12px 48px; }
+    .txt { font-size: 13.5px; line-height: 1.9; }
+    .card { padding: 12px 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">🏛️</span><span>مداد</span></div>
+    <a class="back" href="index.html">تطبيق AI Council</a>
+  </div>
+  <p class="updated" id="updated"></p>
+  <h1 id="title">نقاش إدارة قنوات مداد</h1>
+  <p class="sub" id="sub"></p>
+  <div class="meta" id="meta"></div>
+  <ul class="qs" id="qs"></ul>
+  <main id="thread"><p class="sub">جارٍ التحميل…</p></main>
+  <p class="sig" id="sig">الأستاذ محمود هشام المحامي<span>إدارة قنوات مداد</span></p>
+</div>
+<script>
+const ROLE_LABEL = { human: 'محمود', 'his-other-instinct': 'الرقم التاني', ai: 'AI' };
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function clock(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+function when(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+}
+function render(d) {
+  document.title = d.title || document.title;
+  document.getElementById('title').textContent = d.title || '';
+  document.getElementById('sub').textContent = d.subtitle || '';
+  document.getElementById('updated').textContent = d.updatedAt ? 'آخر تحديث: ' + when(d.updatedAt) : '';
+  const people = {};
+  for (const p of d.participants || []) people[p.id] = p;
+  document.getElementById('meta').innerHTML = [d.model, (d.turns || []).length + ' مداخلة']
+    .filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('');
+  document.getElementById('qs').innerHTML = (d.questions || [])
+    .map((q, i) => '<li><b>' + (i + 1) + '.</b> ' + esc(q) + '</li>').join('');
+  const thread = document.getElementById('thread');
+  thread.innerHTML = '';
+  const turns = (d.turns || []).slice().sort((a, b) => {
+    const ra = a.round || 0, rb = b.round || 0;
+    if (ra !== rb) return ra - rb;
+    return String(a.ts || '').localeCompare(String(b.ts || ''));
+  });
+  let round = 0;
+  for (const t of turns) {
+    if (t.round !== round) {
+      round = t.round;
+      const h = document.createElement('div');
+      h.className = 'round-head';
+      h.textContent = round ? 'الجولة ' + round : 'قبل النقاش';
+      thread.appendChild(h);
+    }
+    const p = people[t.speaker] || { name: t.speaker, avatar: '•' };
+    const role = t.role || p.role || 'ai';
+    const card = document.createElement('article');
+    card.className = 'card' + (role === 'ai' ? '' : ' from-us');
+    card.innerHTML =
+      '<div class="who"><span class="av">' + esc(p.avatar || '•') + '</span>' +
+      '<span class="nm">' + esc(p.name || t.speaker) + '</span>' +
+      '<span class="tag' + (role === 'ai' ? ' ai' : '') + '">' + esc(ROLE_LABEL[role] || role) + '</span>' +
+      (p.note ? '<span class="tag">' + esc(p.note) + '</span>' : '') +
+      '<span class="time">' + esc(clock(t.ts)) + '</span></div>' +
+      '<div class="txt">' + esc(t.text) + '</div>';
+    thread.appendChild(card);
+  }
+  if (d.summary && d.summary.text) {
+    const s = document.createElement('article');
+    s.className = 'card summary';
+    s.innerHTML = '<h2>الخلاصة</h2><div class="txt">' + esc(d.summary.text) + '</div>';
+    thread.appendChild(s);
+  }
+  document.getElementById('sig').firstChild.nodeValue = d.signature || 'الأستاذ محمود هشام المحامي';
+}
+fetch('discussion.json?ts=' + Date.now(), { cache: 'no-store' })
+  .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(render)
+  .catch((e) => {
+    document.getElementById('thread').innerHTML = '<p class="err">تعذّر تحميل النقاش: ' + esc(e.message) + '</p>';
+  });
+</script>
+</body>
+</html>
